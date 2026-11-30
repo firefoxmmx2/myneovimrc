@@ -28,10 +28,17 @@ return {
 
       -- Lombok：把 lombok.jar 作为 javaagent 挂到 jdtls 自己的 JVM 上
       -- 否则 @Data/@Getter/@Slf4j 生成的 getXxx/setXxx/log 在 JDT 编译器里不可见（报 undefined）
-      -- jar 版本与项目依赖对齐：spring-boot-starter-parent 2.7.16 -> lombok 1.18.30
-      local lombok_jar = vim.fs.joinpath(vim.fn.stdpath("data"), "lombok", "lombok-1.18.30.jar")
-      if (vim.uv or vim.loop).fs_stat(lombok_jar) then
-        table.insert(vmargs, "-javaagent:" .. lombok_jar)
+      -- 优先用 1.18.48（支持新 JDK，需自行放到 ~/.local/share/nvim/lombok/）；
+      -- 目录或文件缺失时退回 mason 自带的 lombok.jar，两者都没有就不挂 agent。
+      local lombok_candidates = {
+        vim.fs.joinpath(vim.fn.stdpath("data"), "lombok", "lombok-1.18.48.jar"),
+        vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "packages", "jdtls", "lombok.jar"),
+      }
+      for _, jar in ipairs(lombok_candidates) do
+        if (vim.uv or vim.loop).fs_stat(jar) then
+          table.insert(vmargs, "-javaagent:" .. jar)
+          break
+        end
       end
 
       -- 监听 java 文件类型，延迟启动 jdtls
@@ -52,7 +59,7 @@ return {
             "workspace"
           )
           -- 每次回调构造全新的 cmd 表，避免共享表被反复追加导致无限增长
-          local cmd = { jdtls_bin, "--java-executable=/usr/lib/jvm/java-21-openjdk/bin/java" }
+          local cmd = { jdtls_bin, "--java-executable=/usr/lib/jvm/java-25-openjdk/bin/java" }
           vim.list_extend(cmd, vim.tbl_map(function(arg)
             return "--jvm-arg=" .. arg
           end, vmargs))
@@ -65,8 +72,9 @@ return {
               java = {
                 configuration = {
                   runtimes = {
+                    { name = "JavaSE-1.8", path = "/usr/lib/jvm/java-8-openjdk" },
                     { name = "JavaSE-17", path = "/usr/lib/jvm/java-17-openjdk" },
-                    { name = "JavaSE-21", path = "/usr/lib/jvm/java-21-openjdk", default = true },
+                    { name = "JavaSE-25", path = "/usr/lib/jvm/java-25-openjdk", default = true },
                   },
                 },
               },
