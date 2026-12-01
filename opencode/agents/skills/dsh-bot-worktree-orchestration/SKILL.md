@@ -69,13 +69,16 @@ description: 在 DSH / ds-bot 多 Bot 团队里用 git worktree 隔离任务、�
 6. **合并与回收（仅在用户明确要求后，全部走插件）**
    - 提交在任务目录里做：执行方 `git add <具体文件>` 后 `git commit`（工作树的 git 元数据在源仓库下，提交这一步若被拒，走**授权提权**，不要绕道去源仓库改）。
    - 合并、删任务分支、回收工作树用**一次** `wts_worktree_space` 的 `done`：`merge: true`、`deleteBranch: true`。它在宿主侧执行，不弹审批。
+   - 顺序固定：**先 `done`，再删任务目录**。插件靠任务目录里的 `.git` 指针定位工作树，目录一旦被删，`done` 会报 `E2004: no git worktrees found in <任务目录>`，插件也救不回来，只能手敲 `git worktree prune` + `git branch -D`（这一步通常被沙箱挡住，最后落到用户手上）。
+   - `done` 必填三项：`tasksRoot`、`project`（或用 `sourceRoot` 推出 project）、`merge`。缺了分别报 `E7006: tasksRoot is required` / `E7006: project is required` / `E7006`（merge 无默认值）。
+   - `merge: true` 的默认目标是**各源仓库当前检出的分支**，不是建树时的 `baseRef`。源仓库若停在别的分支（例如 server 停在 `feature/recon-liveness`），默认合并会把任务分支头合进那个无关分支。要么显式给 `target`（如 `target: "develop"`），要么先确认源仓库就在目标分支上；任务分支与目标同头时这次合并是 no-op。
    - `done` 返回 `needsCommit`：还有没提交的东西，先补齐再调。
    - `done` 返回 `mergeInProgress` / `dirtyCheckout`：停下来人工处理，读 worktree-space 技能的 `references/conflicts.md`；不要硬解。
    - `done` 返回 E5012（有会话还在这个任务空间里跑）：先让相关会话结束，再重调。
    - 插件**从不 push**；要推送必须用户在**当前消息**里明确要求。
 
 7. **收尾核对**
-   - `git worktree list` 只剩源仓库；分支已删；任务目录已删。
+   - `git worktree list` 只剩源仓库；分支已删；任务目录**在 `done` 成功之后**才删。
    - 临时群 `delete_group` 归档。
    - 源仓库 `git status` 干净（或只剩明确的未跟踪项）。
 
@@ -88,6 +91,10 @@ description: 在 DSH / ds-bot 多 Bot 团队里用 git worktree 隔离任务、�
 - 有会话正在该任务空间里跑时，`done` 会被拒绝（E5012），先让相关会话结束。
 - 在 Bot 会话里看见 `index.lock: 只读文件系统`，说明这一步在写任务目录之外——换插件工具或走授权提权，不要在源仓库里绕。
 - Bot 的 bash 一旦需要跨目录写会弹审批卡片，而卡片出在**它自己的会话**里：没人翻到那个窗口就会一直挂着（有 Bot 因此卡过十几个小时）。派活前先判断这一步要不要跨目录写。
+- 别让执行 Bot 先删任务目录再回收：`done` 依赖目录里的 `.git` 指针，目录没了只能拿到 `E2004`，分支和 worktree 登记会一直挂着。
+- `create` 时写的 `baseRef` 只决定分支起点，**不决定回收时的合并目标**；回收看的是源仓库当前分支。
+- `add` 加仓库时 `repos` 必须传绝对路径；裸仓库名会被拼成 `<sourceRoot>/<name>` 而报 `E6001: not a source repository`。
+- `list` 不给 `tasksRoot` 直接报 `E7006`；查任务是否在册时带上根目录。
 
 ## 交付
 
