@@ -48,9 +48,11 @@ description: 在 DSH / ds-bot 多 Bot 团队里用 git worktree 隔离任务、�
    - 再调 `wts_worktree_space` 的 `create`：给出容器根（tasksRoot）、project、task 名、要纳入的仓库。它会建 `<容器根>/<项目>/<任务>/<repo>`、建 `task/<任务名>` 分支、登记任务。
    - **不要**用 `git worktree add`——会撞只读挂载，而且绕过插件登记。
 
-2. **建临时群并指定目录**
-   - `create_group`，`work_dir` 填任务目录的绝对路径，成员放需要的 Bot。
-   - `work_dir` 必须是真实存在的路径，建群时就写对；改目录会让成员会话重开。
+2. **建临时群，再用 update_group 指定目录**
+   - 先 `create_group` 只给成员、名称、section、notice——**`create_group` 没有 `work_dir` 参数**，传了会被静默忽略，群设置里仍是各 Bot 自己的目录。
+   - 建完立刻调一次 `update_group`，参数 `group` + `work_dir` 填任务目录的绝对路径。
+   - 改完用 `list_bots(group=...)` 核对，返回里要出现 `members work in <目录> here` 才算生效；看不到就是没写进去。
+   - `work_dir` 必须是真实存在的路径，否则成员会话仍落在旧目录；改目录会让成员会话重开。
 
 3. **派活**
    - 在群里 `@Bot` 派，写清目标、范围、验收标准、交付物路径。
@@ -84,6 +86,7 @@ description: 在 DSH / ds-bot 多 Bot 团队里用 git worktree 隔离任务、�
 
 ## 坑
 
+- **`create_group` 不接受 `work_dir`**：传了不报错也不生效，必须建群后 `update_group` 再写一次，并用 `list_bots` 的 `members work in …` 行验证。
 - 没 commit 就合并会被 `needsCommit` 闸门拦下，先提交再合。
 - 同一个 Bot 同时只能在一件事上推进；多个临时群并行会让它来回切，别给它排两条并行的。
 - 临时群干完要 `delete_group` 归档，worktree 要回收，分支要删，否则越积越多。
