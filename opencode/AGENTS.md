@@ -15,11 +15,8 @@
 
 ## 工程纪律
 
-- 每个断言标证据等级：measured / inferred / guess，不许把 guess 说成 measured
-- 先复现再修；修机制，不是修症状冒头那个点
-- 先定数据形状再写逻辑；跨函数或模块边界先 architect
-- 长任务拆成可验证小单元，每段结束留一个能复查的产物（命令输出、trace、diff、请求响应）
-- 可逆的事直接做；不可逆的（force-push、部署、删数据、对外发消息、动别人分支）必须停下等确认
+非平凡任务（改动超过一行、或需要判断）开工前先加载 `engineering-discipline` 技能，按它的路由表选 playbook，并走固定动作三步：read `playbooks/<name>.md` → 把步骤抄进待办 → 再动手。
+派活时在任务里写明 playbook 名，并要求接收方同样先 read 再动手。
 
 ## 表达规则
 
