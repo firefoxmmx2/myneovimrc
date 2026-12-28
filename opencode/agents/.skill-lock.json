@@ -1,107 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/frontend-design/SKILL.md",
-      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
-      "installedAt": "2026-03-05T15:11:24.775Z",
-      "updatedAt": "2026-10-26T02:07:58.218Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-03-05T15:20:35.427Z",
-      "updatedAt": "2026-10-26T02:08:23.064Z"
-    },
-    "agent-skills-creator": {
-      "source": "mblode/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mblode/agent-skills.git",
-      "skillPath": "skills/agent-skills-creator/SKILL.md",
-      "skillFolderHash": "761dcc964ce072691bc56b274a9e0e30051e60e9",
-      "installedAt": "2026-03-23T14:57:45.481Z",
-      "updatedAt": "2026-10-26T02:08:29.730Z"
-    },
-    "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "skillFolderHash": "5ea13a6d9f0d4bb694405d79acd00cadec0d21bb138c4dd10fcf3c500cb835c2",
-      "installedAt": "2026-03-23T14:59:43.331Z",
-      "updatedAt": "2026-10-26T02:05:42.274Z"
-    },
-    "ai-search-hub": {
-      "source": "minsight-ai-info/ai-search-hub",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/minsight-ai-info/ai-search-hub.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "3b9c80126328adc36079bf41d021d64323367754c4ae3d4e3d4443e81b47d737",
-      "installedAt": "2026-03-23T15:00:45.889Z",
-      "updatedAt": "2026-10-26T02:06:34.734Z"
-    },
-    "cli-anything": {
-      "source": "hkuds/cli-anything",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/hkuds/cli-anything.git",
-      "skillPath": "codex-skill/SKILL.md",
-      "skillFolderHash": "e2dc724566310650d07bbb793d3408b7b11f052523b7ed24309c5ab0a51556c6",
-      "installedAt": "2026-03-31T15:25:31.971Z",
-      "updatedAt": "2026-10-26T02:09:10.274Z"
-    },
-    "tavily-search": {
-      "source": "tavily-ai/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tavily-ai/skills.git",
-      "skillPath": "skills/tavily-search/SKILL.md",
-      "skillFolderHash": "44719ad1e17b195435fab4c4a8128671e262b6ef",
-      "installedAt": "2026-05-28T15:12:55.942Z",
-      "updatedAt": "2026-10-26T02:06:46.275Z"
-    },
-    "pdf-extraction": {
-      "source": "claude-office-skills/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/claude-office-skills/skills.git",
-      "skillPath": "pdf-extraction/SKILL.md",
-      "skillFolderHash": "a9e1372465393214557768f2ca1dccf2c8d2fa36",
-      "installedAt": "2026-06-13T09:26:04.439Z",
-      "updatedAt": "2026-06-13T09:26:04.439Z"
-    },
-    "word-document-processor": {
-      "source": "qodex-ai/ai-agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/qodex-ai/ai-agent-skills.git",
-      "skillPath": "skills/word-document-processor/SKILL.md",
-      "skillFolderHash": "e6a12f43f49d5e3773b7bae1087f8c1a16a8b649",
-      "pluginName": "document-skills",
-      "installedAt": "2026-06-13T09:26:18.338Z",
-      "updatedAt": "2026-06-13T09:26:18.338Z"
-    },
-    "browser-control": {
-      "source": "anomalyco/browser-control",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anomalyco/browser-control.git",
-      "skillPath": "skills/browser-control/SKILL.md",
-      "skillFolderHash": "386d8c25cf6c272f8e82499091eca9c149332df4",
-      "installedAt": "2026-07-31T04:04:59.653Z",
-      "updatedAt": "2026-10-26T02:06:55.059Z"
-    },
-    "security-audit": {
-      "source": "cloudflare/security-audit-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
-      "skillPath": "skills/security-audit/SKILL.md",
-      "skillFolderHash": "ccbc33ed119b28c3ef7b44a7e2081ab191ad63af",
-      "installedAt": "2026-10-05T12:57:55.605Z",
-      "updatedAt": "2026-10-05T12:57:55.605Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -118,5 +15,114 @@
     "opencode",
     "warp",
     "windsurf"
-  ]
+  ],
+  "skills": {
+    "agent-skills-creator": {
+      "commit": "340e829872be0f85363f0e863ba966bcd5be287f",
+      "installedAt": "2026-03-23T14:57:45.481Z",
+      "skillFolderHash": "02f27a59a39a6257e6d621d76f8e748f298a046f",
+      "skillPath": "skills/agent-skills-creator/SKILL.md",
+      "source": "mblode/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mblode/agent-skills.git",
+      "updatedAt": "2026-12-28T15:00:27.897Z"
+    },
+    "ai-search-hub": {
+      "installedAt": "2026-03-23T15:00:45.889Z",
+      "skillFolderHash": "3b9c80126328adc36079bf41d021d64323367754c4ae3d4e3d4443e81b47d737",
+      "skillPath": "SKILL.md",
+      "source": "minsight-ai-info/ai-search-hub",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/minsight-ai-info/ai-search-hub.git",
+      "updatedAt": "2026-10-26T02:06:34.734Z"
+    },
+    "browser-control": {
+      "installedAt": "2026-07-31T04:04:59.653Z",
+      "skillFolderHash": "386d8c25cf6c272f8e82499091eca9c149332df4",
+      "skillPath": "skills/browser-control/SKILL.md",
+      "source": "anomalyco/browser-control",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anomalyco/browser-control.git",
+      "updatedAt": "2026-10-26T02:06:55.059Z"
+    },
+    "cli-anything": {
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "installedAt": "2026-03-31T15:25:31.971Z",
+      "skillFolderHash": "1d97f589137cc6f8247451f13415fe84a10f94b1756f14871e4268c33cbd7abe",
+      "skillPath": "codex-skill/SKILL.md",
+      "source": "hkuds/cli-anything",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hkuds/cli-anything.git",
+      "updatedAt": "2026-12-28T15:00:27.916Z"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "installedAt": "2026-03-05T15:20:35.427Z",
+      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-28T15:00:27.870Z"
+    },
+    "frontend-design": {
+      "installedAt": "2026-03-05T15:11:24.775Z",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-10-26T02:07:58.218Z"
+    },
+    "pdf-extraction": {
+      "installedAt": "2026-06-13T09:26:04.439Z",
+      "skillFolderHash": "a9e1372465393214557768f2ca1dccf2c8d2fa36",
+      "skillPath": "pdf-extraction/SKILL.md",
+      "source": "claude-office-skills/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/claude-office-skills/skills.git",
+      "updatedAt": "2026-06-13T09:26:04.439Z"
+    },
+    "security-audit": {
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "installedAt": "2026-10-05T12:57:55.605Z",
+      "skillFolderHash": "bf3bd9717224b862e74f370be9d34b163c6e3d67",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
+      "updatedAt": "2026-12-28T15:00:27.959Z"
+    },
+    "skill-creator": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "installedAt": "2026-03-23T14:59:43.331Z",
+      "skillFolderHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-12-28T15:00:27.909Z"
+    },
+    "tavily-search": {
+      "commit": "7805c202e844e1542d54a2458dbcec8e08245eef",
+      "installedAt": "2026-05-28T15:12:55.942Z",
+      "skillFolderHash": "e149aea1333b2a9a3e89770b921bce5e02206116",
+      "skillPath": "skills/core/tavily-search/SKILL.md",
+      "source": "tavily-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tavily-ai/skills.git",
+      "updatedAt": "2026-12-28T15:00:27.924Z"
+    },
+    "word-document-processor": {
+      "installedAt": "2026-06-13T09:26:18.338Z",
+      "pluginName": "document-skills",
+      "skillFolderHash": "e6a12f43f49d5e3773b7bae1087f8c1a16a8b649",
+      "skillPath": "skills/word-document-processor/SKILL.md",
+      "source": "qodex-ai/ai-agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/qodex-ai/ai-agent-skills.git",
+      "updatedAt": "2026-06-13T09:26:18.338Z"
+    }
+  },
+  "version": 3
 }

@@ -26,7 +26,7 @@ Create and improve skills in the Agent Skills open format: full lifecycle from p
 | `references/capability-delta.md` | Removing generic coaching, evaluating model upgrades, or auditing a whole collection |
 | `references/authoring-tips.md` | Default when writing or cutting body content: judgement over rules, constraint calibration, permission and completion scope, degrees of freedom, content patterns, descriptions |
 | `references/skill-patterns.md` | Choosing a structural pattern |
-| `references/format-specification.md` | Directory layout, spec versus Claude Code-only frontmatter, body substitutions, loading semantics, which host reads the skill from where and what each can do, naming |
+| `references/format-specification.md` | Directory layout, portable versus host-extension frontmatter, body substitutions, loading semantics, validation, naming |
 | `references/rules-folder-structure.md` | Building a rules-based audit/lint skill |
 | `references/improving-existing-skills.md` | Auditing, scoring, simplifying, or rewriting an existing skill; the Module Lens rules for a collection audit |
 | `references/executable-code.md` | Skill includes scripts, injects live context with `!`, depends on packages, or invokes MCP tools |
@@ -92,7 +92,7 @@ Output separates **format** requirements from **house** conventions, including r
 
 ### Step 6: Update README.md
 
-Add the skill's bullet under the matching category heading and bump the count; `validate.sh` checks both and names what is missing. Where the repo also ships `docs/skills.mdx`, add the same bullet there.
+Add the skill's bullet under the matching category heading, and bump the skill count where the README states one; `validate.sh` checks both and names what is missing. Where the repo also ships `docs/skills.mdx`, add the same bullet there.
 
 ### Step 7: Smoke-test
 
@@ -110,6 +110,7 @@ When installation behavior changed, install the edited local source into a dispo
 - `toc-over-100-lines` wants `## Contents` inside the first 20 lines of any reference over 100 lines. A Contents heading further down does not count, so the file fails while looking fine.
 - A description that omits "Use when" fails `description-triggers` outright, but a description that has the phrase and the wrong trigger words fails nothing and simply never routes. The validator cannot see this; only a routing eval can.
 - `description-length` passes anything under 1024 characters, and a collection of descriptions that each pass can still overrun the host's listing budget together, at which point the host shortens every one of them and the "Use when" clauses go first. Judge a description in the listing next to its siblings, not alone.
+- A long SKILL.md works in every short test and fails only after compaction, when Claude Code re-attaches the first 5,000 tokens and the Gotchas at the end vanish mid-task. `body-within-compaction-budget` catches it; the fix is moving a mode's procedure into its reference, not trimming the Gotchas.
 - A step reading "stop here and present the result for review" ends the task on current frontier models even when the user asked for the whole job and is not watching. The step reads as a safety rule, so it is rarely questioned during a constraint cut, and the skill ships stopping one implementation short.
 
 ## Anti-patterns
@@ -124,4 +125,4 @@ When installation behavior changed, install the edited local source into a dispo
 - `agents-md` for auditing AGENTS.md/CLAUDE.md instruction files
 - `ghostwriter` for documentation quality
 
-Maintenance only: `evals/evals.json` holds the behavioural scenarios and routing prompts for anyone changing this skill. It never loads during a user task, which is the baseline Phase A of `references/improving-existing-skills.md` asks for.
+Maintenance only: `evals/evals.json` holds the behavioural scenarios for anyone changing this skill. It never loads during a user task, which is the baseline Phase A of `references/improving-existing-skills.md` asks for.
